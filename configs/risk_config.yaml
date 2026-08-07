@@ -13,3 +13,6 @@ fairness:
 
 calibration:
   method: "isotonic"
+
+survival:
+  c_index_evaluation: true
