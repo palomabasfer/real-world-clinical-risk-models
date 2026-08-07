@@ -12,12 +12,12 @@ An enterprise, paper-grade clinical risk prediction pipeline for drug toxicity, 
 
 ```mermaid
 flowchart TD
-    A[Electronic Health Record EHR Pipeline] --> B[Temporal Train/Test Validation Split]
+    A[Electronic Health Record EHR Data Pipeline] --> B[Temporal Train/Test Validation Split]
     B --> C[XGBoost / LightGBM Risk Predictor]
-    B --> D[CoxPH Survival Model]
+    B --> D[CoxPH Survival Analyzer]
     C --> E[Isotonic Probability Calibration]
     C --> F[SHAP Explainability Attribution]
-    C --> G[Algorithmic Fairness Audit]
+    C --> G[Fairlearn Algorithmic Bias Audit]
     E --> H[Shiny for Python Clinical Decision Support App]
     F --> H
     G --> H
