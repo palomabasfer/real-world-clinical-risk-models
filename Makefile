@@ -1,16 +1,32 @@
-.PHONY: install lint test run-dashboard docker-build
+PY ?= python
+export PYTHONPATH := src
+
+.PHONY: install data benchmark report app test lint smoke clean
 
 install:
-	pip install -e .
+	$(PY) -m pip install -e ".[app,dev]"
 
-lint:
-	python3 -m ruff check src tests || true
+data:  ## download Diabetes 130-US hospitals (about 3 MB zip) and NCCTG lung data, checksum-verified
+	$(PY) -c "from clinical_risk.data.download import download_readmission, download_survival; download_readmission('data/raw'); download_survival('data/raw')"
+
+benchmark:  ## both experiments; about 10 minutes on a laptop CPU, resumable
+	$(PY) scripts/run_benchmark.py
+
+report:  ## tables, figures and the README results block
+	$(PY) scripts/make_report.py
+
+app:
+	$(PY) -m clinical_risk.app
 
 test:
-	pytest tests/ --cov=src
+	$(PY) -m pytest -q
 
-run-dashboard:
-	python3 dashboards/shiny_app.py
+lint:
+	ruff check src tests scripts
+	ruff format --check src tests scripts
 
-docker-build:
-	docker build -t real-world-clinical-risk-models:latest .
+smoke:  ## whole pipeline on invented toy tables: no download
+	$(PY) scripts/smoke.py
+
+clean:
+	rm -rf results/smoke .pytest_cache .ruff_cache

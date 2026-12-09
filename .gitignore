@@ -1,4 +1,12 @@
-
 __pycache__/
 *.pyc
+*.egg-info/
 .pytest_cache/
+.ruff_cache/
+.venv/
+.DS_Store
+# Data is downloaded by `make data`.
+/data/*
+!/data/README.md
+/results/smoke/
+*.log

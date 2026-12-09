@@ -1,0 +1,11 @@
+results_dir: results/smoke
+data_dir: data/smoke
+cv_folds: 3
+n_bootstrap: 30
+min_group: 40
+shap_sample: 200
+leakage_repeats: 1
+budgets: [0.1, 0.3]
+survival_folds: 3
+survival_repeats: 2
+survival_bootstrap: 50

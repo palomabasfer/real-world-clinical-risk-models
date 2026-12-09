@@ -1,4 +1,0 @@
-optuna:
-  n_trials: 50
-  metric: "brier_score"
-  direction: "minimize"
