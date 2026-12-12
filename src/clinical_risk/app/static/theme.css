@@ -1,0 +1,32 @@
+/* This app's own look: fonts, palette and layout on top of the structural rules in style.css. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-400.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-700.woff2") format("woff2"); }
+:root { --bg: #0b1719; --bg-2: #0f1f22; --surface: #112427; --surface-2: #183135; --line: #2a4a50; --line-soft: #1f3a3f; --text: #e7f4f4; --muted: #9dbcbf; --faint: #6c8d91; --accent: #33c2b2; --accent-2: #8bdcd2; --ink-on-accent: #00221e; --grid: rgba(157,188,191,.14); --glow: rgba(51,194,178,.18); --shadow: none; --logistic: #4f95db; --forest: #bd780f; --boosting: #10b399; --cal: #d22688; --oracle: #86a3a6; --bad: #f0746a; --good: #3fc28a; --font: "Atkinson Hyperlegible", system-ui, sans-serif; --head: "Atkinson Hyperlegible", system-ui, sans-serif; --mono: ui-monospace, Menlo, monospace; color-scheme: dark; }
+:root[data-theme="light"] { --bg: #eef5f5; --bg-2: #e2eeee; --surface: #ffffff; --surface-2: #eaf3f3; --line: #bfd8d8; --line-soft: #d8e8e8; --text: #0d2b30; --muted: #44676c; --faint: #739296; --accent: #006d68; --accent-2: #0a5578; --ink-on-accent: #ffffff; --grid: rgba(68,103,108,.16); --glow: rgba(0,109,104,.14); --shadow: 0 1px 3px rgba(13,43,48,.08); --logistic: #1d5599; --forest: #9a6800; --boosting: #009fa2; --cal: #af316c; --oracle: #5d7a7e; --bad: #c0362c; --good: #0b7a4b; color-scheme: light; }
+h1, h2, h3 { font-family: var(--head); }
+@media (min-width: 901px) {
+  .topbar { position: fixed; top: 0; bottom: 0; left: 0; width: var(--side); flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 26px; padding: 24px 14px; border-bottom: 0; border-right: 1px solid var(--line); backdrop-filter: none; }
+  .tabs { flex-direction: column; flex: 1; gap: 2px; overflow: visible; }
+  .top-actions { justify-content: flex-start; padding: 0 6px; }
+  main, .footer { max-width: none; margin-left: var(--side); padding-left: clamp(24px, 3.5vw, 56px); padding-right: clamp(24px, 3.5vw, 56px); }
+  main > .view { max-width: 1180px; }
+  .hero { grid-template-columns: 1fr; gap: 22px; }
+  .passage, .section { scroll-margin-top: 20px; }
+}
+@media (min-width: 1280px) { .hero { grid-template-columns: 1.1fr .9fr; } }
+
+:root { --side: 238px; --radius: 8px; --radius-sm: 6px; }
+body { background-image: none; font-size: 16px; }
+.topbar { background: #073b42; --text: #ffffff; --muted: #b9dcdc; --line: #1d5c64; --surface: #0c4a52; --surface-2: #10565f; color: #fff; border: 0; }
+.brand { font-size: 21px; } .brand-bg { fill: #fff; } .brand svg path { stroke: #006d68; }
+.tabs a { border-radius: 6px; font-size: 15.5px; padding: 11px 12px; } .tabs a.active { background: #fff; color: #073b42; box-shadow: none; }
+@media (max-width: 900px) { .topbar { backdrop-filter: none; } }
+.hero { grid-template-columns: 1fr; background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--accent); border-radius: 8px; padding: 26px 28px; } .hero > .card { border: 0; padding: 0; box-shadow: none; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.hero h1 .grad { background: none; color: var(--accent); }
+h1 { font-size: clamp(28px, 3.4vw, 40px); } h2 { font-size: 21px; }
+.card { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.card > .sub-title:first-child, .card > h3:first-child { margin: -20px -20px 16px; padding: 10px 20px; background: var(--surface-2); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.kpi { border-left: 6px solid var(--kpi, var(--accent)); } .kpi::after { display: none; }
+.eyebrow { letter-spacing: .06em; }
+.btn, .chip, .badge { border-radius: 6px; }
+table.t tbody tr:nth-child(even) { background: var(--surface-2); }
